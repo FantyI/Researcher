@@ -1,0 +1,61 @@
+<!-- Глеб -->
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Исследователь</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="game-canvas" width="800" height="600"></canvas>
+
+      <div id="hud">
+        <div id="name-display">Имя:</div>
+        <div id="time-display">Время: 00:00</div>
+        <div id="power-display">Заряд: 50%</div>
+      </div>
+
+      <div id="welcome-screen" class="screen visible">
+        <h1>Исследователь</h1>
+        <p>
+          Управляйте квадрокоптером: W/S или ↑↓<br />Облетайте разрушенные стены
+          и собирайте батарейки!
+        </p>
+        <input
+          type="text"
+          id="player-name"
+          placeholder="Введите ваше имя..."
+          maxlength="20"
+        />
+        <button id="start-button" disabled onclick="startGame()">Старт</button>
+      </div>
+
+      <div id="result-screen" class="screen">
+        <h1>Отличная съёмка!</h1>
+        <div
+          id="result-name"
+          style="font-size: 28px; margin: 20px; color: #00ffcc"
+        ></div>
+        <div
+          id="result-time"
+          style="font-size: 40px; margin: 20px; color: #00ffcc"
+        ></div>
+        <button onclick="restartGame()">Играть снова</button>
+      </div>
+
+      <div id="lose-screen" class="screen">
+        <h1>Проигрыш!</h1>
+        <p style="font-size: 26px">Квадрокоптер разбился</p>
+        <div
+          id="end-time"
+          style="font-size: 40px; margin: 20px; color: #00ffcc"
+        ></div>
+        <button onclick="restartGame()">Попробовать снова</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
